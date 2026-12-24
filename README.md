@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. No accounts, no tracking, nothing to install. To
 - `story.js`: the text, places, choices and gear
 - `rules.js`: dice, fatigue, food, rope and weight
 - `art.js`, `map.js`, `play.js`: the pictures, the map and the playable sections
+- `finale.js`: the ending films and their music
 - `game.js`: the screens
 
 Based on our own D&D campaign, Moustrix.

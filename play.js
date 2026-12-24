@@ -1,4 +1,4 @@
-/* Four skill moments, one or two buttons each. Each gives 0 to 3 stars; a star is worth +2 on the roll. */
+/* Four skill moments, one or two buttons each. Each gives 0 to 3 stars; GAME in rules.js says what they do to the roll. */
 
 const PLAY = {
   row:   { name: "Row for it", keys: 2, secs: 18, how: "Steer left and right. Keep off the rocks and the ice." },
@@ -12,7 +12,8 @@ function makePlay(kind, who, S, seed) {
   const r = rng(seed), P = PLAY[kind], m = { t: 0, hits: 0, done: false, stars: 0, hold: { left: false, right: false }, flash: 0 };
   const byHits = h => h === 0 ? 3 : h === 1 ? 2 : h <= 3 ? 1 : 0;
   m.release = s => { if (s) m.hold[s] = false; else m.hold.left = m.hold.right = false; };
-  const hud = g => { R(g, "#140f1e", 0, 0, W, 13); if (P.secs) { R(g, "#3a3260", 6, 5, 180, 3); R(g, "#ffd25a", 6, 5, 180 * Math.min(1, m.t / P.secs), 3); } const s = m.now(); for (let i = 0; i < 3; i++) star(g, 276 + i * 14, 6, i < s); };
+  const hud = g => { R(g, "#140f1e", 0, 0, W, 13); if (P.secs) { R(g, "#3a3260", 6, 5, 180, 3); R(g, "#ffd25a", 6, 5, 180 * Math.min(1, m.t / P.secs), 3); }
+    const b = GAME[m.now()]; text(g, (b > 0 ? "+" : "-") + Math.abs(b), 246, 3, b > 0 ? "#7de0a8" : "#ff7a5c"); const s = m.now(); for (let i = 0; i < 3; i++) star(g, 276 + i * 14, 6, i < s); };
 
   if (kind === "row") {
     let x = 160, v = 0, last = 0, safe = 0; const obs = [];

@@ -18,7 +18,7 @@ const HEROES = {
     skill: { nimble: 0, strong: 3, wits: 2, heart: 6 },
     line: "Monty to his friends. One of the nine knights of the Order du Ciel, past fifty, and all his life he did what the Bishop told him. Something he did long ago sits on him like a second suit of armour. Lately he has begun to ask questions.",
     power: "Lay on Hands", powerText: "Once per camp: take 5 fatigue from any one mouse.",
-    perk: "Campfire songs: everyone sleeps better at every camp."
+    perk: "Never stops singing: everyone rests better at every camp, and the other two get +1 on their rolls."
   },
   tete: {
     name: "Tête", full: "General Tête de l’Accrocheur", role: "Battle master",
@@ -104,7 +104,7 @@ const NODES = {
       { t: "Over the wall by the tanneries, one at a time", k: "nimble", d: 15,
         win: { x: "Barrel, drainpipe, gutter, wall. You let the others up on the rope and down on the other side, and the only witness is a cat asleep on a chimney. You all walk very quietly until you are past the cat." },
         lose: { x: "The gutter holds the first mouse, and the second. It does not hold plate armour. You land in what tanneries keep behind them, and nobody walks next to anybody until the river.", f: { who: 1, all: 1 } } },
-      { t: "Pay a bargeman at the docks and lie under the turnips", go: { x: "He asks no questions, because you pay him not to. You lie on your back between the turnips for half a night and watch the spires slide by upside down. It costs you some supper and all of your dignity.", f: { food: -1, all: -1 } } }
+      { t: "Pay a bargeman at the docks and lie under the turnips", go: { x: "He asks no questions, because you pay him not to. You lie on your back between the turnips for half a night and watch the spires slide by upside down. It costs you some supper and all of your dignity.", f: { food: -1 } } }
     ],
     routes: [
       { to: "basil", t: "The road through Basil", hint: "Warm bread and church guards. The Academy tower is on the way.", ask: "Your leader’s Heart, and Adrien’s paws" },
@@ -129,7 +129,7 @@ const NODES = {
         win: { x: "He waits until the gargoyles look the other way. Twenty minutes later he is back, in robes that do not fit, clinking. “Borrowed,” he says. One bottle is red and one tastes of nails.", f: { get: ["iron", "red"] } },
         lose: { x: "A gargoyle opens one blue eye. He comes back down faster than he went up, slightly on fire, holding a single red bottle and saying it was the only one he wanted.", f: { who: 2, get: ["red"] } } },
       { t: "Leave a poem on the church door", k: "heart", d: 14,
-        win: { x: "“The Bishop and his chums, the Regnum’s biggest bums.” It is not his best work, but it scans. By the time you have bought bread, half the street has it by heart, and the baker will not take your money.", f: { food: 2, all: -1 } },
+        win: { x: "“The Bishop and his chums, the Regnum’s biggest bums.” It is not his best work, but it scans. By the time you have bought bread, half the street has it by heart, and the baker will not take your money.", f: { food: 2 } },
         lose: { x: "The verger comes out while you are looking for a rhyme for “cathedral”. There is some running. There is not a rhyme.", f: { all: 1 } } },
       { t: "Buy bread, keep your hoods up, keep walking", go: { x: "Four loaves, a cheese, and not a word to anyone. By evening the road has turned into a track, and the track has started to go up.", f: { food: 1 } } }
     ],
@@ -151,12 +151,12 @@ const NODES = {
     ],
     choices: [
       { t: "Find the old king’s path", k: "wits", d: 15, tag: "dark",
-        win: { x: "There: a line of trees younger than the rest, straight as a ruler. You walk where he walked, on a thousand years of leaves, and come out below the Abbey hours before you expected to.", f: { all: -1 } },
+        win: { x: "There: a line of trees younger than the rest, straight as a ruler. You walk where he walked, on a thousand years of leaves, and come out below the Abbey hours before you expected to.", f: {  } },
         lose: { x: "There: a line of trees younger than the rest, straight as a ruler. It goes to a bog. Somebody else’s boot is still in it.", f: { all: 1 } } },
       { t: "Fish the river before you go", k: "wits", d: 14,
         win: { x: "Three trout and a very surprised eel. You smoke them over green wood, and for a day your packs smell like a feast.", f: { food: 2 } },
         lose: { x: "You catch a boot. It is the left one. You feel that somewhere in this wood there is a mouse with a sad story.", f: {} } },
-      { t: "Sleep in. You will not get another chance", go: { x: "You wake at noon with leaves on your face. It is the best decision anyone has made in weeks.", f: { all: -2 } } }
+      { t: "Sleep in. You will not get another chance", go: { x: "You wake at noon with leaves on your face. It is the best decision anyone has made in weeks.", f: { all: -1 } } }
     ],
     next: "abbey"
   },
@@ -186,7 +186,7 @@ const NODES = {
         win: { x: "Shadow, buttress, shadow. A monk leans out of a window to look at the stars, sees three mice on tiptoe, and thinks about it. Then he very slowly closes the shutters. You will never know his name." },
         lose: { x: "A bucket. There is always a bucket. You spend the next two hours lying in a frozen ditch while lanterns go up and down.", f: { all: 1, who: 2 } } },
       { t: "Knock at the kitchen door and ask for soup", k: "heart", d: 17,
-        win: { x: "The cook is a round monk with flour on his ears. He looks at the three most wanted mice in the kingdom. “You’ll want bread with that,” he says.", f: { food: 2, all: -1 } },
+        win: { x: "The cook is a round monk with flour on his ears. He looks at the three most wanted mice in the kingdom. “You’ll want bread with that,” he says.", f: { food: 2 } },
         lose: { x: "The cook is a round monk with flour on his ears and a very loud voice. You do get the soup. Most of it is thrown.", f: { who: 1, all: 2 } } },
       { t: "Go wide, over the shoulder of the hill", go: { x: "It is three hours longer and all of it is brambles. But nobody sees you, and from the top you look down on the Abbey roof. You have never seen it from above. Hardly anyone has.", f: { all: 1 } } }
     ],
@@ -213,7 +213,7 @@ const NODES = {
         win: { x: "The first one over ties off the rope, the rest is only walking. The bell does not ring once. Halfway across you look down, and wish you had not, and also would not have missed it." },
         lose: { x: "A plank goes. It takes a long time to reach the bottom. You are hanging by your elbows with your boots in the air, and the rope is sawing on the edge.", f: { who: 3, rope: -1 } } },
       { t: "Send the packs over first, then the heaviest last", who: "last", k: "nimble", d: 14,
-        win: { x: "The packs go over on a loop of rope like washing on a line. The last mouse crosses with nothing in his paws and his eyes shut, humming.", f: { all: -1 } },
+        win: { x: "The packs go over on a loop of rope like washing on a line. The last mouse crosses with nothing in his paws and his eyes shut, humming.", f: {  } },
         lose: { x: "The line sags, a strap goes, and two days of supper turn over and over into the dark. Nobody says anything. Tête takes his hat off.", f: { food: -2 } } },
       { t: "Climb down, wade, climb up", k: "strong", d: 16, tag: "rock",
         win: { x: "Down one side, through water that makes your teeth ring, up the other. It is honest work, and at the top you lie in the sun and steam." },
@@ -244,7 +244,7 @@ const NODES = {
         win: { x: "Not where the ground is easy. Where you could see it from the last one. You find the flat stone under the grass, and rebuild it, for whoever comes next." },
         lose: { x: "You find a cairn. You find another. You find the first one again. It turns out that goats also make piles of stones, and that they do it for fun.", f: { who: 1, all: 1, food: -1 } } },
       { t: "Straight through the bog. How deep can it be?", k: "strong", d: 17, who: "last",
-        win: { x: "Deep. But the last mouse on the rope is a tree with ears, and he hauls the other two out like carrots. You have saved half a day and ruined three pairs of trousers.", f: { all: -1 } },
+        win: { x: "Deep. But the last mouse on the rope is a tree with ears, and he hauls the other two out like carrots. You have saved half a day and ruined three pairs of trousers.", f: {  } },
         lose: { x: "Very deep. By the time everyone is out, everyone is black to the whiskers, and Adrien has gone back in twice for his hat.", f: { who: 1, all: 2 } } },
       { t: "Follow the guilty goat", go: { x: "Goats go up, and you are going up. It takes you over three walls and a waterfall and does not once look round. At the top it eats some of your bread, as a fee.", f: { all: 1, food: -1 } } }
     ],
@@ -284,10 +284,10 @@ const NODES = {
     ],
     choices: [
       { t: "Trade stories for supplies", k: "heart", d: 15,
-        win: { x: "You tell them about the maze, and you do the mousotaur’s voice. Children scream with joy. In the morning there are three parcels of food by your boots, and no one will say who left them.", f: { food: 3, all: -1 } },
+        win: { x: "You tell them about the maze, and you do the mousotaur’s voice. Children scream with joy. In the morning there are three parcels of food by your boots, and no one will say who left them.", f: { food: 3 } },
         lose: { x: "You tell them about the maze, and you do the mousotaur’s voice. A baby begins to cry and cannot be stopped. They give you some beans, quite firmly.", f: { food: 1 } } },
       { t: "Practise ropework with Barley", go: { x: "Up the village rock and down it, up it and down it. “Pad the edges,” says Barley. “Rope forgives nothing sharp.” He gives yours a new core and a coat of wax.", f: { rope: 1, food: 1 } } },
-      { t: "Dance until the fiddler falls over", go: { x: "Nobody in Augustine has ever seen a general do that. Nobody in Augustine is ever going to hear about it.", f: { all: -3, food: 1 } } }
+      { t: "Dance until the fiddler falls over", go: { x: "Nobody in Augustine has ever seen a general do that. Nobody in Augustine is ever going to hear about it.", f: { all: -2, food: 1 } } }
     ],
     routes: [
       { to: "high", t: "The high path", hint: "Goatherds’ way. Grey stone, few cairns, less climbing.", ask: "Front: Wits. Back: Strong" },
@@ -309,7 +309,7 @@ const NODES = {
     ],
     choices: [
       { t: "Run with it. Surf the stones", k: "nimble", d: 18,
-        win: { x: "You are not falling if you do it on purpose. All three of you arrive at the bottom in a cloud of dust, upright, astonished, and forty minutes early.", f: { all: -1 } },
+        win: { x: "You are not falling if you do it on purpose. All three of you arrive at the bottom in a cloud of dust, upright, astonished, and forty minutes early.", f: {  } },
         lose: { x: "You surf beautifully for about a second. Then you are part of the hillside, and so is some of the luggage.", f: { who: 3, food: -1 } } },
       { t: "Dig in, and hold the rope", k: "strong", d: 16, tag: "rock",
         win: { x: "The last mouse sits down, digs his heels in, and becomes a piece of mountain. The stones go by on both sides like a river round a post." },
@@ -339,7 +339,7 @@ const NODES = {
       { t: "Get everyone up a tree", k: "nimble", who: "last", d: 16,
         win: { x: "Two of you go up like squirrels. The last one jumps at the exact moment the ground goes, and hangs there by one paw, looking pleased." },
         lose: { x: "Two of you go up like squirrels. The last one goes past underneath, waving, with a pack that is no longer closed.", f: { who: 2, food: -2 } } },
-      { t: "Wait under the overhang until it stops", go: { x: "It stops the next morning. You play cards, eat, and learn that Beaumont cheats for the greater good.", f: { day: 1, all: -1 } } }
+      { t: "Wait under the overhang until it stops", go: { x: "It stops the next morning. You play cards, eat, and learn that Beaumont cheats for the greater good.", f: { day: 1 } } }
     ],
     next: "lake"
   },
@@ -365,8 +365,8 @@ const NODES = {
       { t: "Set lines for the night", k: "wits", d: 16,
         win: { x: "Five char, silver and fat. You fry them with wild garlic on a flat stone, and nobody speaks for ten minutes, which is a compliment.", f: { food: 2 } },
         lose: { x: "The lake gives you nothing. You feel it is making a point about the swimming.", f: {} } },
-      { t: "Beaumont plays, the others sing", need: "lute", go: { x: "Sound goes a long way over water. When he stops, somebody on the far side claps, twice. You never find out who.", f: { all: -2 } } },
-      { t: "Bury some food here for the way home", go: { x: "Tête marks the place with a cross of stones, and a note for bears. You all stand a little straighter. It is good to have planned on coming back.", f: { food: -1, all: -1, set: { cache: 1 } } } }
+      { t: "Beaumont plays, the others sing", need: "lute", go: { x: "Sound goes a long way over water. When he stops, somebody on the far side claps, twice. You never find out who.", f: { all: -1 } } },
+      { t: "Bury some food here for the way home", go: { x: "Tête marks the place with a cross of stones, and a note for bears. You all stand a little straighter. It is good to have planned on coming back.", f: { food: -1, set: { cache: 1 } } } }
     ],
     routes: [
       { to: "crossing", t: "Row across to the narrow valley", hint: "Glires’s own way. Water first, then a chimney of rock.", ask: "Front: Nimble. Back: Strong" },
@@ -391,7 +391,7 @@ const NODES = {
         win: { x: "Three hours, six blisters, and one short argument about which way is north. Then the far shore bumps gently against the bow, as if it had been waiting.", f: {} },
         lose: { x: "The wind takes the bow and spins you like a leaf in a bucket. You reach the far side by accident, soaked to the fur.", f: { who: 1, all: 2 } } },
       { t: "Steer by the sound of the waterfalls", k: "wits", d: 19, play: "row",
-        win: { x: "You close your eyes, since they are no use, and turn your ears instead. The big fall to the left, the thin one ahead. You land a stone’s throw from the path and pretend you expected to.", f: { all: -1 } },
+        win: { x: "You close your eyes, since they are no use, and turn your ears instead. The big fall to the left, the thin one ahead. You land a stone’s throw from the path and pretend you expected to.", f: {  } },
         lose: { x: "Every waterfall in a snowstorm sounds like the same waterfall. You row a long, thoughtful circle before you find the shore.", f: { who: 1, all: 1, food: -1 } } }
     ],
     next: "chimney"
@@ -408,12 +408,12 @@ const NODES = {
     ],
     choices: [
       { t: "Lead it on fingertips, clipping his old iron", k: "nimble", d: 20, tag: "rock", play: "climb",
-        win: { x: "Paw, paw, tail for balance. Halfway up you notice that you are enjoying yourself. The top arrives almost too soon.", f: { all: -1 } },
+        win: { x: "Paw, paw, tail for balance. Halfway up you notice that you are enjoying yourself. The top arrives almost too soon.", f: {  } },
         lose: { x: "A hold comes off in your paw. The rope catches you, but it catches over the sharp lip, and you hear it complain.", f: { rope: -1, who: 3 } } },
       { t: "Wedge back and boots, and shove", k: "strong", who: "first", d: 18, tag: "rock", play: "climb",
         win: { x: "It is not climbing so much as arguing with the walls. You win the argument, one shoulder at a time." },
         lose: { x: "You stick. It takes twenty minutes, some goose fat, and the last of your dignity to get you out of the top.", f: { who: 3, all: 1 } } },
-      { t: "Drink the iron potion", need: "iron", go: { x: "It tastes of nails. Then your paws begin to hum, and the old pitons hum back. You go up the chimney like a brooch up a lodestone and drop the rope to the others.", f: { lose: ["iron"], all: -2 } } }
+      { t: "Drink the iron potion", need: "iron", go: { x: "It tastes of nails. Then your paws begin to hum, and the old pitons hum back. You go up the chimney like a brooch up a lodestone and drop the rope to the others.", f: { lose: ["iron"], all: -1 } } }
     ],
     next: "rook"
   },
@@ -436,7 +436,7 @@ const NODES = {
     ],
     choices: [
       { t: "Trust the map, not the light", k: "wits", d: 17, tag: "dark",
-        win: { x: "You turn your back on it, which is harder than it sounds. Behind you the light burns brighter, then sulks, then goes out. You hear a stone fall from where it was standing. It falls a long way.", f: { all: -1 } },
+        win: { x: "You turn your back on it, which is harder than it sounds. Behind you the light burns brighter, then sulks, then goes out. You hear a stone fall from where it was standing. It falls a long way.", f: {  } },
         lose: { x: "You turn your back on it, and walk with great confidence into a dead end. The light has the manners not to laugh.", f: { who: 1, all: 2 } } },
       { t: "Throw a stone at it", k: "strong", d: 16,
         win: { x: "A soft pop, a smell of old eggs, and the light is gone. You feel your way up by starlight. Up on the wall, you would swear, the goats are impressed." },
@@ -496,7 +496,7 @@ const NODES = {
       { t: "Haggle", k: "heart", d: 18,
         win: { x: "You swap a day of music lessons, or in the end of any lessons at all, for the honey and the goggles. By sunset Goat can count to twelve and is unbearable about it.", f: { get: ["honey", "goggles"], food: 2 } },
         lose: { x: "Goat considers your offer and is insulted. It takes Stormy an hour to mend things. You do get the honey, because she is sorry for you.", f: { get: ["honey"], food: 1 } } },
-      { t: "Sit by the pond and do nothing at all", go: { x: "The pond has stars in it. Someone puts a blanket round you. You sleep like stones, and in the morning there is a pot of honey by your boots, with no note.", f: { all: -3, get: ["honey"], food: 1 } } },
+      { t: "Sit by the pond and do nothing at all", go: { x: "The pond has stars in it. Someone puts a blanket round you. You sleep like stones, and in the morning there is a pot of honey by your boots, with no note.", f: { all: -2, get: ["honey"], food: 1 } } },
       { t: "Stay. He would have", end: "stay" }
     ],
     routes: [ { to: "base", t: "Up into the snow", hint: "The green stops here. Everything after this is ice.", ask: "The camp above the snowline" } ]
@@ -518,7 +518,7 @@ const NODES = {
       { t: "Rope up short and crawl", k: "strong", who: "last", d: 17, tag: "ice",
         win: { x: "Three mice on their stomachs, nose to tail, all day. It will not be on the statue. Nothing blows away." },
         lose: { x: "A gust gets under the last pack and opens it like a letter. You watch your suppers fly off, in formation, towards the sea.", f: { food: -2, who: 2 } } },
-      { t: "Dig a hole and sit it out", go: { x: "It is blue inside, and almost warm. Beaumont teaches you both a hymn. Adrien teaches you both some other words for it.", f: { day: 1, all: -1 } } }
+      { t: "Dig a hole and sit it out", go: { x: "It is blue inside, and almost warm. Beaumont teaches you both a hymn. Adrien teaches you both some other words for it.", f: { day: 1 } } }
     ],
     next: "base"
   },
@@ -542,13 +542,13 @@ const NODES = {
     ],
     choices: [
       { t: "Stand up and shout back", k: "heart", d: 17,
-        win: { x: "You tell the sky exactly what you think of it. The voices do not stop. But something in your chest catches light, and the warmth goes right down to your boots.", f: { all: -2 } },
+        win: { x: "You tell the sky exactly what you think of it. The voices do not stop. But something in your chest catches light, and the warmth goes right down to your boots.", f: { all: -1 } },
         lose: { x: "The wind takes your words before you have finished them. The voices do not so much as pause. You sit up in the cold a long while afterwards.", f: { who: 2 } } },
       { t: "Keep watch, and listen to the ice instead", k: "wits", d: 17,
         win: { x: "Under the voices there is another sound. A drumming, far off, that stops whenever the wind does. Something lives on the frozen falls. By dawn you know its rhythm.", f: { set: { heard: 1 } } },
         lose: { x: "You listen so hard that you hear everything, and learn nothing. Dawn finds you with frost on your eyelashes.", f: { who: 2 } } },
-      { t: "Stuff your ears with wool and sleep", go: { x: "You fall asleep to the muffled opinions of the heavens. They are still talking in the morning. It is astonishing what you can get used to.", f: { all: -1 } } },
-      { t: "Change the words to an old hymn", only: "beaumont", need: "lute", go: { x: "You play the oldest one you know, and halfway through you begin to change it. You will have to ask forgiveness for some of the rhymes, if you can find anyone to ask. The others hum along. Nobody feels cold.", f: { all: -3 } } }
+      { t: "Stuff your ears with wool and sleep", go: { x: "You fall asleep to the muffled opinions of the heavens. They are still talking in the morning. It is astonishing what you can get used to.", f: {  } } },
+      { t: "Change the words to an old hymn", only: "beaumont", need: "lute", go: { x: "You play the oldest one you know, and halfway through you begin to change it. You will have to ask forgiveness for some of the rhymes, if you can find anyone to ask. The others hum along. Nobody feels cold.", f: { all: -2 } } }
     ],
     routes: [ { to: "glacier", t: "Out onto the ice", hint: "A glacier, then a frozen waterfall. The first mouse finds the holes.", ask: "Front: Wits. Back: Strong" } ]
   },
@@ -567,7 +567,7 @@ const NODES = {
         win: { x: "Tap. Tap. Tap. Tup. You draw a line in the snow with the stick, and three mice step politely over a hole you could lose the cathedral in." },
         lose: { x: "Tap. Tap. Tap. Then there is no snow, no stick, and a great deal of blue. The rope stops you. Far below, you hear the stick arrive.", f: { who: 3, rope: -1 } } },
       { t: "Walk fast, and trust the mouse at the back", k: "strong", who: "last", d: 18, tag: "ice",
-        win: { x: "It goes, of course. One moment there are three of you and the next there are two and a hat. But the last mouse is already sitting down. He does not even spill his tea.", f: { all: -1 } },
+        win: { x: "It goes, of course. One moment there are three of you and the next there are two and a hat. But the last mouse is already sitting down. He does not even spill his tea.", f: {  } },
         lose: { x: "The last mouse sits down, and slides, and slides, and stops with his boots over the edge. It takes an hour to pull everybody back into the world.", f: { all: 1, who: 2, rope: -1 } } },
       { t: "Go all the way round", go: { x: "Safe, white, and endless. The day goes and you are still walking. The snow turns pink, then grey, and you sleep where you stop.", f: { day: 1, all: 1 } } }
     ],
@@ -595,10 +595,10 @@ const NODES = {
       { t: "Blow the cow horn", need: "horn", k: "heart", d: 13,
         win: { x: S => "The note is indescribable. Snow slides off distant mountains. The weasel leaves, at speed, with its ears flat. " + by(S, {
           beaumont: "“Let it go,” you say. There is a silence. “Let it go,” you say again, more quietly, pleased with yourself.",
-          other: "“Let it go,” says Beaumont. There is a silence. “Let it go,” he says again, more quietly, pleased with himself." }) , f: { all: -1 } },
+          other: "“Let it go,” says Beaumont. There is a silence. “Let it go,” he says again, more quietly, pleased with himself." }) , f: {  } },
         lose: { x: "The horn has frozen. It makes a small wet noise. The weasel is not impressed, and says so with its claws.", f: { all: 1, who: 2 } } },
       { t: "Know your enemy: watch it before you move", only: "tete", who: "tete", k: "wits", d: 16,
-        win: { x: "It favours the left forepaw. It guards that hollow in the ice. There are kits in there. You lead the others round by the right-hand edge, slowly, weapons down. She watches you the whole way, and lets you go.", f: { all: -1 } },
+        win: { x: "It favours the left forepaw. It guards that hollow in the ice. There are kits in there. You lead the others round by the right-hand edge, slowly, weapons down. She watches you the whole way, and lets you go.", f: {  } },
         lose: { x: "You take one heartbeat too long over it. She does not.", f: { who: 3 } } }
     ],
     next: "foot"
@@ -626,7 +626,7 @@ const NODES = {
           adrien: "“There was somebody,” you say. “At court. It would have been bad for them, so I left.” That is all. Nobody asks. Tête puts another blanket on you, and it is his.",
           beaumont: "“I did a thing once,” you say to the dark. “I thought I was being faithful.” Nobody asks what. Nobody says it was all right. Somebody takes hold of your paw.",
           tete: "“There is a thing my officers do not know about me,” you say. You wait for them to ask. “There is always a thing the officers do not know,” says Adrien. “Go to sleep, General.”"
-        }), f: { all: -2 } } }
+        }), f: { all: -1 } } }
     ],
     routes: [ { to: "shards", t: "Start climbing at two in the morning", hint: "Three pitches of bad rock in the dark, before the sun loosens it.", ask: "Front: Nimble. Back: Strong" } ]
   },
@@ -654,7 +654,7 @@ const NODES = {
         lose: { x: "You hold for as long as you can, and then a moment longer. You all slide, and bounce, and stop. The rope has paid for it, and so have you.", f: { who: 3, all: 1, rope: -1 } } },
       { t: "Cut the food bags loose", needFood: 2, go: { x: "Straps, knife, gone. Your suppers turn over and over in the starlight. The line goes slack and the piton stays put. You climb the rest with empty stomachs and light shoulders.", f: { food: -9, all: 1 } } },
       { t: "Set the unseen hand on the piton, and climb", only: "adrien", who: "adrien", k: "wits", d: 17,
-        win: { x: "Nobody has ever asked a Mage Hand to hold three mice. It cannot. But it can hold one small piece of iron still, for as long as you do not think about anything else at all. You think about nothing else at all.", f: { all: -1 } },
+        win: { x: "Nobody has ever asked a Mage Hand to hold three mice. It cannot. But it can hold one small piece of iron still, for as long as you do not think about anything else at all. You think about nothing else at all.", f: {  } },
         lose: { x: "You think about something else. Only for an instant.", f: { all: 1, who: 3 } } }
     ],
     routes: [
@@ -701,10 +701,10 @@ const NODES = {
       ] }
     ],
     choices: [
-      { t: "Give him the honey", need: "honey", go: { x: "He holds the pot in both paws. He eats one lick of it with his eyes shut, and for a while he is not old. Then he tucks his own blanket round the three of you and will not hear a word about it. When you wake he has drawn on the wall again. This time the faces are finished.", f: { all: -3, lose: ["honey"], set: { gave: 1 } } } },
-      { t: "Share what is left in the packs", needFood: 1, go: { x: "It is not much of a supper for four. He eats his share crumb by crumb and tells you about the ledges, and the drawings, and how quiet it is. Nobody mentions the morning.", f: { food: -1, all: -2, set: { gave: 1 } } } },
+      { t: "Give him the honey", need: "honey", go: { x: "He holds the pot in both paws. He eats one lick of it with his eyes shut, and for a while he is not old. Then he tucks his own blanket round the three of you and will not hear a word about it. When you wake he has drawn on the wall again. This time the faces are finished.", f: { all: -2, lose: ["honey"], set: { gave: 1 } } } },
+      { t: "Share what is left in the packs", needFood: 1, go: { x: "It is not much of a supper for four. He eats his share crumb by crumb and tells you about the ledges, and the drawings, and how quiet it is. Nobody mentions the morning.", f: { food: -1, all: -1, set: { gave: 1 } } } },
       { t: "Ask him about the drawings", k: "wits", who: "main", d: 16,
-        win: { x: "“The first were here before me. Glires. I have been reading his paw for a long time.” He touches the three climbers. “He could not remember the faces. Only that there were always three.” He looks from one of you to the next, and quickly away.", f: { all: -1, set: { faces: 1 } } },
+        win: { x: "“The first were here before me. Glires. I have been reading his paw for a long time.” He touches the three climbers. “He could not remember the faces. Only that there were always three.” He looks from one of you to the next, and quickly away.", f: { set: { faces: 1 } } },
         lose: { x: "He begins to answer. You watch the word leave him; he reaches after it, and it is gone. “I am sorry,” he says. You wish that you had not asked.", f: {} } }
     ],
     next: "crack"
